@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Quiz Website</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #222;
+    }
+
+    header {
+      background: #1f2937;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    nav {
+      background: #111827;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #60a5fa;
+    }
+
+    .hero {
+      padding: 40px 20px;
+      text-align: center;
+      background: white;
+    }
+
+    .hero h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hero button,
+    .quiz-box button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .hero button:hover,
+    .quiz-box button:hover {
+      background: #1d4ed8;
+    }
+
+    section {
+      padding: 30px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .quiz-box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-top: 20px;
+    }
+
+    .option {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      background: #e5e7eb;
+      color: #111827;
+      text-align: left;
+    }
+
+    .option:hover {
+      background: #d1d5db;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My First Quiz Website</h1>
+    <p>Built with HTML, CSS, and JavaScript</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+
+  <div class="hero" id="home">
+    <h2>Welcome to My Demo Website</h2>
+    <p>This website teaches you how HTML, CSS, and JavaScript work together.</p>
+    <button onclick="sayHello()">Press Me</button>
+    <p id="helloText"></p>
+  </div>
+
+  <section id="about">
+    <h2>What This Website Contains</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>HTML</h3>
+        <p>HTML creates the structure of the website, like headings, buttons, and sections.</p>
+      </div>
+
+      <div class="card">
+        <h3>CSS</h3>
+        <p>CSS makes the website look nice using colors, spacing, layout, and design.</p>
+      </div>
+
+      <div class="card">
+        <h3>JavaScript</h3>
+        <p>JavaScript makes the website interactive, like buttons, messages, and quizzes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Simple Web Development Quiz</h2>
+
+    <div class="quiz-box">
+      <p id="question">Question will appear here</p>
+
+      <button class="option" onclick="checkAnswer(0)" id="option0"></button>
+      <button class="option" onclick="checkAnswer(1)" id="option1"></button>
+      <button class="option" onclick="checkAnswer(2)" id="option2"></button>
+
+      <p id="message"></p>
+      <p id="scoreText">Score: 0</p>
+
+      <button onclick="nextQuestion()">Next Question</button>
+      <button onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 My First Website. Created by me.</p>
+  </footer>
+
+  <script>
+    function sayHello() {
+      document.getElementById("helloText").innerHTML = "Ungahambi bhuti 😄";
+    }
+
+    const questions = [
+      {
+        question: "What does HTML do?",
+        options: ["Adds structure", "Makes coffee", "Deletes files"],
+        correct: 0
+      },
+      {
+        question: "What does CSS do?",
+        options: ["Styles the website", "Stores electricity", "Turns off the computer"],
+        correct: 0
+      },
+      {
+        question: "What does JavaScript do?",
+        options: ["Makes the website interactive", "Paints the wall", "Charges a phone"],
+        correct: 0
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    function showQuestion() {
+      answered = false;
+
+      document.getElementById("question").innerHTML = questions[currentQuestion].question;
+      document.getElementById("option0").innerHTML = questions[currentQuestion].options[0];
+      document.getElementById("option1").innerHTML = questions[currentQuestion].options[1];
+      document.getElementById("option2").innerHTML = questions[currentQuestion].options[2];
+      document.getElementById("message").innerHTML = "";
+    }
+
+    function checkAnswer(selectedOption) {
+      if (answered === true) {
+        document.getElementById("message").innerHTML = "You already answered this question.";
+        return;
+      }
+
+      answered = true;
+
+      if (selectedOption === questions[currentQuestion].correct) {
+        score = score + 1;
+        document.getElementById("message").innerHTML = "Correct answer!";
+      } else {
+        document.getElementById("message").innerHTML = "Wrong answer. Try the next one.";
+      }
+
+      document.getElementById("scoreText").innerHTML = "Score: " + score;
+    }
+
+    function nextQuestion() {
+      currentQuestion = currentQuestion + 1;
+
+      if (currentQuestion >= questions.length) {
+        document.getElementById("question").innerHTML = "Quiz finished!";
+        document.getElementById("option0").style.display = "none";
+        document.getElementById("option1").style.display = "none";
+        document.getElementById("option2").style.display = "none";
+        document.getElementById("message").innerHTML = "Your final score is " + score + " out of " + questions.length;
+      } else {
+        showQuestion();
+      }
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+
+      document.getElementById("option0").style.display = "block";
+      document.getElementById("option1").style.display = "block";
+      document.getElementById("option2").style.display = "block";
+      document.getElementById("scoreText").innerHTML = "Score: 0";
+
+      showQuestion();
+    }
+
+    showQuestion();
+  </script>
+
+</body>
+</html>
